@@ -692,6 +692,137 @@ html.anim .reveal.in{transform:none}
 .fc3{--z:80px;animation-name:chipFloat3d}
 .route-card{transform:translateZ(52px)}
 @media(min-width:1081px){html.anim .plan.featured.in{transform:translateY(-12px) scale(1.025)}html.anim .plan.featured.in:hover{transform:translateY(-18px) scale(1.03)}}
+
+/* ===== Lower-section 3D icon & motion upgrade v4 ===== */
+:root{--spring:cubic-bezier(.22,1.25,.36,1);--ease-out:cubic-bezier(.22,.9,.3,1);--card-shadow:0 2px 4px rgba(6,43,46,.05),0 18px 38px -14px rgba(6,43,46,.22);--card-shadow-lg:0 4px 8px rgba(6,43,46,.06),0 34px 60px -18px rgba(6,43,46,.34)}
+section.alt{background:radial-gradient(720px 360px at 96% 0,rgba(14,165,198,.07),transparent 62%),radial-gradient(640px 340px at 0 100%,rgba(245,164,0,.08),transparent 62%),#fff}
+section.soft{background:radial-gradient(720px 360px at 0 0,rgba(11,182,115,.10),transparent 62%),radial-gradient(640px 340px at 100% 100%,rgba(124,92,255,.07),transparent 62%),var(--teal-50)}
+.kicker{background:#fff;border:1px solid #f0dcb2;box-shadow:0 8px 20px -8px rgba(185,111,0,.45);border-radius:999px;padding:7px 14px 7px 11px}
+/* Content is never hidden waiting for animation: cards rise and settle
+   into place, so every section is visible even before it animates. */
+html.anim .reveal{opacity:1;transform:translateY(28px) scale(.985);transition:transform .75s var(--spring)}
+html.anim .reveal.in{transform:none}
+html.anim .section-head h2::after{transform:scaleX(.25);transform-origin:left;transition:transform .9s var(--spring) .15s}
+html.anim .section-head.center h2::after{transform:translateX(-50%) scaleX(.25);transform-origin:center}
+html.anim .section-head.in h2::after{transform:scaleX(1)}
+html.anim .section-head.center.in h2::after{transform:translateX(-50%) scaleX(1)}
+
+/* Glossy layered 3D icon badges (one consistent system everywhere below hero) */
+.icon-badge{position:relative;width:58px;height:58px;border-radius:19px;border:1px solid rgba(255,255,255,.65);box-shadow:0 14px 26px -8px rgba(6,43,46,.45),inset 0 2px 2px rgba(255,255,255,.65),inset 0 -8px 14px rgba(0,0,0,.20);transition:transform .5s var(--spring),box-shadow .4s var(--ease-out)}
+.icon-badge::before{content:"";position:absolute;inset:2px 2px 46% 2px;border-radius:16px 16px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.04));pointer-events:none}
+.icon-badge::after{content:"";position:absolute;left:14%;right:14%;bottom:-9px;height:9px;border-radius:50%;background:radial-gradient(50% 100% at 50% 50%,rgba(6,43,46,.34),transparent 72%);filter:blur(2px);pointer-events:none;transition:all .45s var(--ease-out)}
+.icon-badge svg{position:relative;z-index:1;width:28px;height:28px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.32));animation:iconBob 4.6s ease-in-out infinite}
+@keyframes iconBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.trust-item:nth-child(2) .icon-badge svg,.service:nth-child(4n+2) .icon-badge svg,.promise:nth-child(2) .icon-badge svg,.contact-row:nth-child(2) .icon-badge svg{animation-delay:.7s}
+.trust-item:nth-child(3) .icon-badge svg,.service:nth-child(4n+3) .icon-badge svg,.promise:nth-child(3) .icon-badge svg,.contact-row:nth-child(3) .icon-badge svg{animation-delay:1.4s}
+.trust-item:nth-child(4) .icon-badge svg,.service:nth-child(4n+4) .icon-badge svg,.contact-row:nth-child(4) .icon-badge svg{animation-delay:2.1s}
+.trust-item:hover .icon-badge,.service:hover .icon-badge,.promise:hover .icon-badge,.contact-row:hover .icon-badge{transform:translateZ(34px) translateY(-5px) rotate(-5deg) scale(1.1);box-shadow:0 24px 36px -10px rgba(6,43,46,.5),inset 0 2px 2px rgba(255,255,255,.7),inset 0 -8px 14px rgba(0,0,0,.2)}
+.trust-item:hover .icon-badge::after,.service:hover .icon-badge::after,.promise:hover .icon-badge::after,.contact-row:hover .icon-badge::after{left:22%;right:22%;opacity:.55;bottom:-13px}
+.trust-item:active .icon-badge,.service:active .icon-badge,.promise:active .icon-badge,.contact-row:active .icon-badge{transform:translateY(1px) scale(.94)}
+
+/* Cards: real depth, spring lift, no clipped shadows */
+.trust-item{border-radius:20px;transition:background .3s,transform .45s var(--spring),box-shadow .4s}
+.trust-item:hover{background:linear-gradient(145deg,#fff,var(--teal-50));transform:translateY(-4px);box-shadow:var(--card-shadow)}
+.route-card2,.plan,.vehicle,.service,.rate,.promise,.review,.guide,.area-group,.contact-card{box-shadow:var(--card-shadow);transition:transform .5s var(--spring),box-shadow .45s var(--ease-out),border-color .3s}
+.route-card2:hover,.vehicle:hover,.service:hover,.rate:hover,.promise:hover,.review:hover,.guide:hover{box-shadow:var(--card-shadow-lg)}
+.service,.promise{padding-top:30px}
+.service h3,.promise h3{margin-top:20px}
+.service a span{display:inline-block;transition:transform .35s var(--spring)}
+.service a:hover span{transform:translateX(5px)}
+
+/* Routes: animated direction track inside each card */
+.route-card2 .body{position:relative}
+.route-card2 .body::before{content:"";position:absolute;top:0;left:22px;right:22px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--teal-700),var(--emerald),var(--amber));background-size:200% 100%;animation:trackFlow 3.2s linear infinite;opacity:.9}
+.route-card2 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(6,43,46,.38));pointer-events:none}
+.route-card2 .from{z-index:2;border:1px solid rgba(245,164,0,.5);box-shadow:0 14px 28px -8px rgba(0,0,0,.45)}
+.route-card2:hover .from{animation:chipFloat 1.6s ease-in-out infinite}
+.pill{border:1px solid rgba(14,95,99,.14);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(6,43,46,.4);transition:transform .35s var(--spring)}
+.route-card2:hover .pill,.guide:hover .pill{transform:translateY(-2px)}
+
+/* Plans */
+.plan li svg{width:26px;height:26px;padding:5px;border-radius:50%;background:linear-gradient(145deg,#e6f6ee,#cdeedd);box-shadow:inset 0 1px 0 #fff,0 6px 12px -6px rgba(7,148,85,.6);margin-top:0;transition:transform .4s var(--spring)}
+.plan:hover li svg{transform:scale(1.14) rotate(-6deg)}
+.plan .amount{text-shadow:0 8px 22px rgba(245,164,0,.22)}
+.plan-tabs button,.fleet-filters button{box-shadow:0 8px 18px -10px rgba(6,43,46,.45);transition:transform .4s var(--spring),border-color .25s,color .25s}
+.plan-tabs button:active,.fleet-filters button:active{transform:translateY(2px) scale(.96)}
+
+/* Steps: glossy numbered orbs + filling progress line */
+.steps::after{content:"";position:absolute;top:34px;left:12%;right:12%;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--emerald),var(--amber),var(--coral));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease-out) .2s;box-shadow:0 4px 14px rgba(7,148,85,.4)}
+.steps.steps-live::after{transform:scaleX(1)}
+.step-circle{width:74px;height:74px;font-size:1.55rem;border:1px solid rgba(255,255,255,.65);box-shadow:0 20px 34px -10px rgba(6,43,46,.5),inset 0 3px 3px rgba(255,255,255,.65),inset 0 -10px 16px rgba(0,0,0,.22);transition:transform .55s var(--spring),box-shadow .4s}
+.step-circle::before{content:"";position:absolute;inset:3px 3px 48% 3px;border-radius:99px 99px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.03));pointer-events:none}
+.step-circle::after{display:none}
+.step-card:hover .step-circle,.step-card:active .step-circle{transform:translateY(-6px) scale(1.13) rotate(-5deg)}
+.step-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 18px 22px;box-shadow:var(--card-shadow)}
+.step-card h3{margin-top:4px}
+@media(max-width:1080px){.steps::after{display:none}}
+
+/* Fleet: dimensional vehicle stage */
+.fleet-feature figure{box-shadow:var(--card-shadow)}
+.fleet-feature figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,43,46,.42));pointer-events:none}
+.fleet-feature figcaption{z-index:2;border:1px solid rgba(255,255,255,.35)}
+.vehicle .art{height:96px;border:1px solid rgba(14,95,99,.12);box-shadow:inset 0 2px 0 #fff,inset 0 -16px 24px rgba(6,43,46,.08)}
+.vehicle .art::before{content:"";position:absolute;left:12%;right:12%;bottom:12px;height:12px;border-radius:50%;background:radial-gradient(50% 100% at 50% 50%,rgba(6,43,46,.28),transparent 72%);filter:blur(3px)}
+.vehicle .art svg{position:relative;z-index:1;filter:drop-shadow(0 8px 8px rgba(6,43,46,.28));transition:transform .55s var(--spring)}
+.vehicle:hover .art svg{transform:translateX(12px) translateY(-3px) scale(1.07)}
+.vehicle:active .art svg{transform:translateX(5px) scale(.98)}
+.vehicle .cat{box-shadow:0 10px 20px -8px rgba(6,43,46,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.spec{box-shadow:inset 0 1px 0 #fff}
+.spec::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--sky));flex:none}
+
+/* Rates: amount glow-pop when scrolled into view */
+.rate .amount{transition:text-shadow .4s}
+html.anim .rate.in .amount{animation:amountPop .8s var(--spring) both}
+@keyframes amountPop{0%{transform:scale(.9);text-shadow:0 0 0 rgba(245,164,0,0)}55%{transform:scale(1.07);text-shadow:0 10px 30px rgba(245,164,0,.55)}100%{transform:scale(1);text-shadow:0 6px 20px rgba(245,164,0,.2)}}
+.rate:hover .amount{transform:scale(1.04)}
+.rate .amount{transform-origin:left center}
+
+/* Areas: badge pins + staggered chips */
+.area-group h3 svg{width:46px;height:46px;padding:11px;border-radius:15px;color:#fff;stroke:#fff;background:linear-gradient(145deg,var(--teal-700),var(--sky));box-shadow:0 14px 24px -8px rgba(6,43,46,.5),inset 0 2px 2px rgba(255,255,255,.6),inset 0 -7px 12px rgba(0,0,0,.2);flex:none;animation:iconBob 4.6s ease-in-out infinite}
+.area-group:nth-child(2) h3 svg{background:linear-gradient(145deg,var(--amber),var(--coral));animation-delay:1.2s}
+.chip{display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 16px -10px rgba(6,43,46,.5),inset 0 1px 0 #fff;transition:transform .4s var(--spring),background .25s,border-color .25s,box-shadow .3s}
+.chip::before{content:"";width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,var(--amber),var(--coral));box-shadow:0 3px 6px rgba(245,164,0,.55);flex:none}
+.area-group:nth-child(2) .chip::before{background:linear-gradient(135deg,var(--teal-700),var(--sky))}
+html.anim .area-group.in .chip{animation:chipIn .55s var(--spring) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes chipIn{from{transform:translateY(14px) scale(.9)}to{transform:none}}
+.area-search input{box-shadow:var(--card-shadow)}
+
+/* Reviews / FAQ / guides */
+html.anim .review.in .stars{animation:amountPop .8s var(--spring) both}
+.faq{box-shadow:0 10px 24px -16px rgba(6,43,46,.4);transition:box-shadow .4s,border-color .3s,transform .45s var(--spring)}
+.faq:hover{transform:translateY(-2px)}
+.faq.open{border-color:#e8c877;box-shadow:var(--card-shadow)}
+.faq .chev{width:44px;height:44px;border:1px solid rgba(14,95,99,.16);box-shadow:inset 0 1px 0 #fff,0 8px 16px -8px rgba(6,43,46,.45);transition:transform .5s var(--spring),background .3s,color .3s}
+.faq button:hover .chev{transform:scale(1.1)}
+.faq.open .chev{transform:rotate(180deg) scale(1.06)}
+.faq .answer{display:grid;grid-template-rows:0fr;max-height:none;padding-top:0;padding-bottom:0;opacity:0;transition:grid-template-rows .5s var(--ease-out),opacity .35s,padding .5s var(--ease-out)}
+.faq .answer p{overflow:hidden;min-height:0}
+.faq.open .answer{grid-template-rows:1fr;max-height:none;padding-bottom:20px;opacity:1}
+.guide .ph{position:relative}
+.guide .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,43,46,.36));pointer-events:none}
+.guide:hover .ph img{transform:scale(1.1) rotate(.6deg)}
+
+/* Contact + footer */
+.contact-main{box-shadow:0 36px 70px -22px rgba(6,43,46,.65)}
+.contact-row{border-radius:18px;padding-inline:12px;margin-inline:-12px;transition:background .3s,transform .45s var(--spring)}
+.contact-row:hover{background:linear-gradient(145deg,#fff,var(--teal-50));transform:translateX(4px)}
+footer .brand-mark{animation:iconBob 5s ease-in-out infinite}
+.footer-links a,.footer-links button{transition:color .25s,transform .4s var(--spring)}
+.footer-links a:hover,.footer-links button:hover{transform:translateX(6px)}
+.dialog-close{transition:transform .45s var(--spring),background .3s}
+.dialog-close:hover{transform:rotate(90deg) scale(1.06);background:var(--amber-soft)}
+
+@media(max-width:720px){
+  .icon-badge{width:54px;height:54px;border-radius:17px}
+  .step-circle{width:68px;height:68px}
+  .route-card2:active,.plan:active,.vehicle:active,.service:active,.rate:active,.promise:active,.review:active,.guide:active,.faq:active{transform:scale(.985)}
+  .contact-row:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .icon-badge svg,.area-group h3 svg,footer .brand-mark,.route-card2 .body::before,.route-card2:hover .from,html.anim .rate.in .amount,html.anim .review.in .stars,html.anim .area-group.in .chip{animation:none!important}
+  html.anim .reveal,html.anim .section-head h2::after{transform:none;transition:none}
+  .steps::after{transform:scaleX(1);transition:none}
+}
 </style>
 </head>
 <body>
@@ -1738,8 +1869,12 @@ if(!reduced){
     });},{threshold:0,rootMargin:"0px 0px 140px 0px"});
     document.querySelectorAll(".reveal").forEach(function(el){rio.observe(el);});
   }
-  /* safety: never leave anything hidden */
-  setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});},1500);
+  /* safety: reveal only what is already near the viewport, so lower
+     sections still animate when the visitor scrolls to them */
+  setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+160)el.classList.add("in");
+  });},1500);
 }
 /* anchor jumps reveal their section immediately */
 document.addEventListener("click",function(ev){
@@ -1882,6 +2017,47 @@ if(swap)swap.addEventListener("click",function(){flip(swapRow,"swap-anim");flip(
 document.querySelectorAll('input[name="direction"]').forEach(function(r){
   r.addEventListener("change",function(){flip(estRoute,"flip");});
 });
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* area chips: stagger index for the pop-in */
+document.querySelectorAll(".area-group").forEach(function(group){
+  group.querySelectorAll(".chip").forEach(function(chip,i){chip.style.setProperty("--i",i);});
+});
+/* steps progress line fills when the steps scroll into view */
+var steps=document.querySelector(".steps");
+if(steps){
+  if("IntersectionObserver" in window&&!reduced){
+    var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){steps.classList.add("steps-live");sio.disconnect();}
+    });},{threshold:.35});
+    sio.observe(steps);
+  }else{steps.classList.add("steps-live");}
+}
+/* plan cards are re-rendered on tab change: delegated 3D tilt keeps
+   every fresh card interactive (desktop fine pointer only) */
+if(fine&&!reduced){
+  var planGrid=document.getElementById("planGrid");
+  if(planGrid){
+    planGrid.addEventListener("pointermove",function(ev){
+      var card=ev.target.closest(".plan");if(!card)return;
+      var r=card.getBoundingClientRect();
+      var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+      card.style.setProperty("--mx",(x*100)+"%");card.style.setProperty("--my",(y*100)+"%");
+      var lift=card.classList.contains("featured")&&window.innerWidth>1080?-18:-5;
+      card.style.transform="perspective(900px) rotateX("+((.5-y)*6)+"deg) rotateY("+((x-.5)*7)+"deg) translateY("+lift+"px)";
+    });
+    planGrid.addEventListener("pointerout",function(ev){
+      var card=ev.target.closest(".plan");
+      if(card&&!card.contains(ev.relatedTarget))card.style.transform="";
+    });
+  }
+}
 })();
 </script>
 </body>
